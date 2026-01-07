@@ -1,4 +1,4 @@
-import Ship from "./ship";
+import Ship from "./GameElements/ship";
 
 test("hit() increments hitCount", () => {
   const ship = new Ship(3);
