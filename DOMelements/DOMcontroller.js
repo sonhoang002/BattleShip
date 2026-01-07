@@ -48,4 +48,49 @@ export default class DOMcontroller {
       }
     }
   }
+
+  initialBoard() {
+    const allCells = document.querySelectorAll(".cellsbot-gameboard");
+    allCells.forEach((cell) => {
+      cell.addEventListener("click", () => {
+        if (this.playerTurn !== "player") return;
+        const x = Number(cell.dataset.x);
+        const y = Number(cell.dataset.y);
+
+        if (this.checkTitle([x, y])) return;
+        const result = this.receiveAttack([x, y]);
+
+        if (result === -1) {
+          cell.classList.add("miss");
+        } else if (result === false || result === true) {
+          this.destroyedShip([x, y]);
+        } else if (result > 0) {
+          cell.classList.add("hit");
+        }
+      });
+    });
+  }
+
+  destroyedShip(coordinate) {
+    const [x, y] = coordinate;
+    const board = document.querySelector(".bot-gameboard");
+
+    for (let i = 0; i < 4; i++) {
+      if (
+        this.shipTile[i].some(
+          (inner) => inner.length === 2 && inner[0] === x && inner[1] === y
+        )
+      ) {
+        this.shipTile[i].forEach((inner) => {
+          const tile = Array.from(board.children).find(
+            (div) =>
+              Number(div.dataset.x) === inner[0] &&
+              Number(div.dataset.y) === inner[1]
+          );
+
+          tile.classList.add("destroyed");
+        });
+      }
+    }
+  }
 }
