@@ -1,9 +1,20 @@
+import gameController from "../src";
+
 export default class DOMcontroller {
   constructor() {
     this.div = document.querySelectorAll("#content-div");
+    this.shipTile = Array.from({ length: 4 }, () => []);
   }
 
   renderEmptyBoard() {
+    this.div.forEach((element) => {
+      while (element.firstChild) {
+        element.removeChild(element.firstChild);
+      }
+    });
+
+    this.shipTile = Array.from({ length: 4 }, () => []);
+
     let count = 0;
     this.div.forEach((element) => {
       for (let i = 0; i < 10; i++) {
@@ -41,6 +52,10 @@ export default class DOMcontroller {
           Number(div.dataset.x) === currX && Number(div.dataset.y) === currY
       );
 
+      if (user !== "user") {
+        this.shipTile[length - 2].push([currX, currY]);
+      }
+
       if (tile) {
         tile.dataset.status = 1;
       } else {
@@ -51,29 +66,60 @@ export default class DOMcontroller {
 
   initialBoard() {
     const allCells = document.querySelectorAll(".cellsbot-gameboard");
+    let isProcessing = false;
+
     allCells.forEach((cell) => {
-      cell.addEventListener("click", () => {
-        if (this.playerTurn !== "player") return;
+      cell.addEventListener("click", async () => {
+        if (isProcessing) return; // ignore fast clicks
+        isProcessing = true;
+
         const x = Number(cell.dataset.x);
         const y = Number(cell.dataset.y);
 
-        if (this.checkTitle([x, y])) return;
-        const result = this.receiveAttack([x, y]);
+        const [result, turn] = gameController.playerAttack(x, y);
 
         if (result === -1) {
           cell.classList.add("miss");
         } else if (result === false || result === true) {
-          this.destroyedShip([x, y]);
+          this.destroyedShip([x, y], turn);
         } else if (result > 0) {
           cell.classList.add("hit");
         }
+
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        const [aiResult, xAi, yAi] = gameController.aiAttack();
+        this.updateAIBoard(aiResult, xAi, yAi);
+
+        isProcessing = false; // re-enable clicks
       });
     });
   }
 
-  destroyedShip(coordinate) {
+  updateAIBoard(result, xAi, yAi) {
+    const allCells = document.querySelectorAll(".cellsuser-gameboard");
+
+    allCells.forEach((cell) => {
+      const x = Number(cell.dataset.x);
+      const y = Number(cell.dataset.y);
+
+      if (xAi === x && yAi === y) {
+        if (result === -1) {
+          cell.classList.add("miss");
+        } else if (result === false || result === true) {
+          this.destroyedShip([x, y], "ai");
+        } else if (result > 0) {
+          cell.classList.add("hit");
+        }
+      }
+    });
+  }
+
+  destroyedShip(coordinate, turn) {
     const [x, y] = coordinate;
-    const board = document.querySelector(".bot-gameboard");
+    const board =
+      turn !== "player" // ? QUESTION COMEBACK LATER WHEN FINISH AI TURN LOGIC
+        ? document.querySelector(".bot-gameboard")
+        : document.querySelector(".user-gameboard");
 
     for (let i = 0; i < 4; i++) {
       if (

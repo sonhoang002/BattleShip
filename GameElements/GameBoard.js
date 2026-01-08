@@ -6,14 +6,18 @@ export default class GameBoard {
       Array.from({ length: 10 }, () => 0)
     );
     this.shipTotal = [];
-    this.shipTile = Array.from({ length: 4 }, () => []);
-    this.playerTurn = "player";
+  }
+
+  clear() {
+    for (let i = 0; i < 10; i++) {
+      for (let j = 0; j < 10; j++) {
+        this.board[i][j] = 0;
+        this.shipTotal = [];
+      }
+    }
   }
 
   place(coordinate, length, placementDirection) {
-    const ship = new Ship(length);
-    this.shipTotal.push(ship);
-
     let coorX = coordinate[0];
     let coorY = coordinate[1];
 
@@ -34,6 +38,9 @@ export default class GameBoard {
       return false;
     }
 
+    const ship = new Ship(length);
+    this.shipTotal.push(ship);
+
     const isHorizontal = placementDirection.includes("hori");
     const isPositive = placementDirection.includes("Posi");
 
@@ -42,12 +49,10 @@ export default class GameBoard {
     if (isHorizontal) {
       for (let i = coordinate[0]; i !== coorX + step; i += step) {
         this.board[i][coorY] = [1, this.shipTotal.indexOf(ship)];
-        this.shipTile[ship.length - 2].push([i, coorY]);
       }
     } else {
       for (let j = coordinate[1]; j !== coorY + step; j += step) {
         this.board[coorX][j] = [1, this.shipTotal.indexOf(ship)];
-        this.shipTile[ship.length - 2].push([coorX, j]);
       }
     }
 
@@ -90,6 +95,8 @@ export default class GameBoard {
   receiveAttack(coordinate) {
     const [coorX, coorY] = coordinate;
 
+    console.log(this.board[coorX][coorY]);
+
     if (this.board[coorX][coorY] === 0) {
       return (this.board[coorX][coorY] = -1);
     } else if (this.board[coorX][coorY][0] === 1) {
@@ -104,6 +111,7 @@ export default class GameBoard {
 
   checkTitle(coordinate) {
     const [coorX, coorY] = coordinate;
+    // console.log(this.board[coorX][coorY]);
     if (this.board[coorX][coorY] === -1 || this.board[coorX][coorY] === 2) {
       return true;
     }
@@ -112,14 +120,13 @@ export default class GameBoard {
   }
 
   gameStatus() {
-    // If any ships isn't sunk, game go on
+    // If any ships isn't sunk, game go on\
     for (let i = 0; i < this.shipTotal.length; i++) {
       if (!this.shipTotal[i].isSunk()) {
         return false;
       }
     }
 
-    this.playerTurn = "none";
     return true;
   }
 }

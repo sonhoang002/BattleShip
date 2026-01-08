@@ -5,8 +5,9 @@
   height: 300px;
 }
 
-#content-div div {
-  background: lightgray;
+.user-gameboard div,
+.bot-gameboard div {
+  background-color: lightgray;
   border: 1px solid #ccc;
 }
 
