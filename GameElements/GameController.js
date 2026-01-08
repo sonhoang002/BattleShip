@@ -6,15 +6,10 @@ export default class GameController {
   }
 
   playerAttack(x, y) {
-    if (this.currentTurn !== "player") {
-      console.log("here");
-      return [null, this.currentTurn];
-    }
+    if (this.currentTurn !== "player") return [null, this.currentTurn];
 
-    if (this.aiBoard.checkTitle([x, y])) {
-      console.log("here");
-      return [null, this.currentTurn];
-    }
+    if (this.aiBoard.checkTitle([x, y])) return [null, this.currentTurn];
+
     const result = this.aiBoard.receiveAttack([x, y]);
     this.currentTurn = "ai";
 

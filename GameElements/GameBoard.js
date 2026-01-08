@@ -111,8 +111,11 @@ export default class GameBoard {
 
   checkTitle(coordinate) {
     const [coorX, coorY] = coordinate;
-    // console.log(this.board[coorX][coorY]);
-    if (this.board[coorX][coorY] === -1 || this.board[coorX][coorY] === 2) {
+    if (
+      this.board[coorX][coorY] === -1 ||
+      this.board[coorX][coorY] === 2 ||
+      this.board[coorX][coorY][0] === 2
+    ) {
       return true;
     }
 
