@@ -95,8 +95,6 @@ export default class GameBoard {
   receiveAttack(coordinate) {
     const [coorX, coorY] = coordinate;
 
-    console.log(this.board[coorX][coorY]);
-
     if (this.board[coorX][coorY] === 0) {
       return (this.board[coorX][coorY] = -1);
     } else if (this.board[coorX][coorY][0] === 1) {

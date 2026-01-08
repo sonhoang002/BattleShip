@@ -15,14 +15,14 @@
   background: black;
 }
 
-#content-div div[data-status="1"] {
+.user-gameboard div[data-status="1"] {
   background: green;
 }
 
 #content-div div.hit {
-  background: red;
+  background: brown;
 }
 
 #content-div div.destroyed {
-  background: black;
+  background: red;
 }

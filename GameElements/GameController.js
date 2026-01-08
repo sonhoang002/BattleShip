@@ -6,6 +6,7 @@ export default class GameController {
   }
 
   playerAttack(x, y) {
+    console.log(this.currentTurn);
     if (this.currentTurn !== "player") return [null, this.currentTurn];
 
     if (this.aiBoard.checkTitle([x, y])) return [null, this.currentTurn];
@@ -17,6 +18,7 @@ export default class GameController {
     if (this.aiBoard.gameStatus()) {
       this.currentTurn = "none";
     }
+    console.log(this.currentTurn);
     return [result, this.currentTurn];
   }
 
@@ -44,5 +46,9 @@ export default class GameController {
     const y = Math.floor(Math.random() * 10);
 
     return [x, y];
+  }
+
+  startGame() {
+    this.currentTurn = "player";
   }
 }

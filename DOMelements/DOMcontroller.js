@@ -4,6 +4,7 @@ export default class DOMcontroller {
   constructor() {
     this.div = document.querySelectorAll("#content-div");
     this.shipTile = Array.from({ length: 4 }, () => []);
+    this.startBtn = document.querySelector(".start-btn");
   }
 
   renderEmptyBoard() {
@@ -67,6 +68,7 @@ export default class DOMcontroller {
   initialBoard() {
     const allCells = document.querySelectorAll(".cellsbot-gameboard");
     let isProcessing = false;
+    // this.startBtn.addEventListener("click", gameController.startGame());
 
     allCells.forEach((cell) => {
       cell.addEventListener("click", async () => {
@@ -75,7 +77,6 @@ export default class DOMcontroller {
 
         const x = Number(cell.dataset.x);
         const y = Number(cell.dataset.y);
-
         const [result, turn] = gameController.playerAttack(x, y);
 
         if (result === -1) {

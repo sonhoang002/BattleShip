@@ -10,6 +10,9 @@ const refreshButton = document.querySelector(".refresh-btn");
 const player = new Player("player");
 const bot = new Player("bot");
 
+// TESTING
+let gameController = new GameController(player.gameBoard, bot.gameBoard);
+
 const controller = new DOMcontroller();
 controller.renderEmptyBoard();
 
@@ -22,19 +25,6 @@ function setUpShip(user, coordinate, length, placementDirection) {
   }
 }
 
-// TESTING
-let gameController = new GameController(player.gameBoard, bot.gameBoard);
-
-setUpShip(player, [7, 9], 5, "horiNega");
-setUpShip(player, [2, 3], 3, "horiPosi");
-setUpShip(player, [3, 2], 4, "horiPosi");
-setUpShip(player, [7, 6], 2, "horiPosi");
-
-setUpShip(bot, [4, 5], 5, "vertiNega");
-setUpShip(bot, [8, 5], 4, "vertiNega");
-setUpShip(bot, [2, 7], 3, "horiPosi");
-setUpShip(bot, [3, 4], 2, "vertiPosi");
-
 function randomizeShip() {
   controller.renderEmptyBoard();
   player.gameBoard.clear();
@@ -44,7 +34,8 @@ function randomizeShip() {
     shipPositionGeneration(bot, i);
   }
 
-  gameController = new GameController(player.gameBoard, bot.gameBoard);
+  // gameController = new GameController(player.gameBoard, bot.gameBoard);
+  gameController.startGame();
   controller.initialBoard();
 }
 
@@ -60,6 +51,16 @@ function shipPositionGeneration(user, length) {
 
   controller.placeShip(name, [x, y], length + 2, posi[number]);
 }
+
+setUpShip(player, [7, 9], 5, "horiNega");
+setUpShip(player, [2, 3], 3, "horiPosi");
+setUpShip(player, [3, 2], 4, "horiPosi");
+setUpShip(player, [7, 6], 2, "horiPosi");
+
+setUpShip(bot, [4, 5], 5, "vertiNega");
+setUpShip(bot, [8, 5], 4, "vertiNega");
+setUpShip(bot, [2, 7], 3, "horiPosi");
+setUpShip(bot, [3, 4], 2, "vertiPosi");
 
 refreshButton.addEventListener("click", randomizeShip);
 
